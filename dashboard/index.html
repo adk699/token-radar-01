@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar · 上线前信号台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><span class="pulse"></span><span class="brand-name">LAUNCH RADAR</span><span class="brand-sub">/ 01</span></div>
+  <div class="topmeta">
+    <span id="asOf">SNAPSHOT</span>
+    <span id="modelTag">MODEL</span>
+    <span id="rowCount">200 SIGNALS</span>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">PRE-TOKEN INTELLIGENCE</p>
+      <h1>在发币之前，<em>看见价值</em></h1>
+      <p class="lede">同一套公式扫描 758 个协议，只保留尚未发币且非桥、非质押包装、非交易所的候选。TVL、7 日资金变化、无币时长和链覆盖共同决定隐含价值。</p>
+      <div class="legend"><span class="dot watch"></span>观察名单 <span class="dot early"></span>早期雷达 <span class="dot live"></span>未发币</div>
+    </div>
+    <div class="hero-stats" id="stats"></div>
+  </section>
+
+  <section class="toolbar" aria-label="筛选榜单">
+    <label class="field search-field"><span>搜索协议 / 链</span><input id="q" type="search" placeholder="例如 Aave、Base、RWA" autocomplete="off"></label>
+    <label class="field"><span>分类</span><select id="category"></select></label>
+    <label class="field"><span>链</span><select id="chain"></select></label>
+    <button id="reset" class="reset" type="button">重置筛选</button>
+    <span class="visible" id="visibleCount"></span>
+  </section>
+
+  <section class="board-card">
+    <div class="card-head">
+      <div><h2>上线雷达榜</h2><p>按隐含价值排序，点击表头可切换升降序；点击任意行查看模型与耕作步骤。</p></div>
+      <span class="card-tag">RANKED / 200</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr id="headRow"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="empty" class="empty" hidden>没有协议满足当前筛选。换一个词或清空筛选再看。</div>
+  </section>
+
+  <section class="method">
+    <h2>模型口径</h2>
+    <p id="formula">—</p>
+    <p class="note">全部输入来自冻结快照，不含当前时间、随机数或协议特例。隐含价值是相对排序信号，不是价格预测。</p>
+  </section>
+</main>
+<dialog id="detail" class="detail" aria-label="协议详情"><div id="detailBody"></div></dialog>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
